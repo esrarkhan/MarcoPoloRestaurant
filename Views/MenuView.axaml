@@ -1,0 +1,281 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MarcoPoloRestaurant.Views.MenuView"
+             x:CompileBindings="False">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          RowSpacing="15">
+
+        <!-- Food Entry Form -->
+        <Border Background="White"
+                CornerRadius="12"
+                Padding="20">
+
+            <StackPanel Spacing="12">
+
+                <TextBlock Text="Food Item Details"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="#17382E"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="15"
+                      RowSpacing="12">
+
+                    <!-- Food Name -->
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="Food Name"/>
+
+                        <TextBox x:Name="NameBox"
+                                 PlaceholderText="Enter food name"/>
+
+                    </StackPanel>
+
+                    <!-- Food Category -->
+                    <StackPanel Grid.Column="1"
+                                Spacing="5">
+
+                        <TextBlock Text="Category"/>
+
+                        <ComboBox x:Name="CategoryBox"
+                                  HorizontalAlignment="Stretch"
+                                  SelectedIndex="0">
+
+                            <ComboBoxItem Content="Pakistani"/>
+                            <ComboBoxItem Content="Rice"/>
+                            <ComboBoxItem Content="BBQ"/>
+                            <ComboBoxItem Content="Fast Food"/>
+                            <ComboBoxItem Content="Continental"/>
+                            <ComboBoxItem Content="Snacks"/>
+                            <ComboBoxItem Content="Drinks"/>
+                            <ComboBoxItem Content="Desserts"/>
+
+                        </ComboBox>
+
+                    </StackPanel>
+
+                    <!-- Food Price -->
+                    <StackPanel Grid.Row="1"
+                                Spacing="5">
+
+                        <TextBlock Text="Price (PKR)"/>
+
+                        <TextBox x:Name="PriceBox"
+                                 PlaceholderText="Enter price"/>
+
+                    </StackPanel>
+
+                    <!-- Food Availability -->
+                    <StackPanel Grid.Row="1"
+                                Grid.Column="1"
+                                Spacing="5">
+
+                        <TextBlock Text="Availability"/>
+
+                        <CheckBox x:Name="AvailableBox"
+                                  Content="Available for ordering"
+                                  IsChecked="True"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- CRUD Buttons -->
+                <WrapPanel Orientation="Horizontal">
+
+                    <Button Content="Add Item"
+                            Background="#17382E"
+                            Foreground="White"
+                            Margin="0,0,10,5"
+                            Padding="18,10"
+                            Click="Add_Click"/>
+
+                    <Button Content="Update"
+                            Background="#D9B978"
+                            Foreground="#17382E"
+                            Margin="0,0,10,5"
+                            Padding="18,10"
+                            Click="Update_Click"/>
+
+                    <Button Content="Delete"
+                            Background="#B83D3D"
+                            Foreground="White"
+                            Margin="0,0,10,5"
+                            Padding="18,10"
+                            Click="Delete_Click"/>
+
+                    <Button Content="Clear"
+                            Background="#E3E5E0"
+                            Foreground="#333333"
+                            Padding="18,10"
+                            Click="Clear_Click"/>
+
+                </WrapPanel>
+
+                <!-- Success and Error Messages -->
+                <TextBlock x:Name="MessageText"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+        </Border>
+
+        <!-- Search Bar -->
+        <TextBox Grid.Row="1"
+                 x:Name="SearchBox"
+                 PlaceholderText="Search by food name or category..."
+                 TextChanged="Search_Changed"
+                 Height="42"/>
+
+        <!-- Menu Table -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="8"
+                BorderBrush="#E3E5E0"
+                BorderThickness="1"
+                ClipToBounds="True">
+
+            <Grid RowDefinitions="Auto,*">
+
+                <!-- Table Header -->
+                <Border Grid.Row="0"
+                        Background="#17382E"
+                        Padding="12,14,28,14">
+
+                    <Grid ColumnDefinitions="45,2*,*,120,100"
+                          ColumnSpacing="10">
+
+                        <TextBlock Grid.Column="0"
+                                   Text="ID"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="Food Name"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"/>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="Category"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"/>
+
+                        <TextBlock Grid.Column="3"
+                                   Text="Price (PKR)"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"/>
+
+                        <TextBlock Grid.Column="4"
+                                   Text="Available"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"/>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- Menu Records -->
+                <ListBox Grid.Row="1"
+                         x:Name="MenuList"
+                         Background="White"
+                         Padding="0"
+                         BorderThickness="0"
+                         HorizontalAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Visible"
+                         SelectionChanged="Menu_SelectionChanged">
+
+                    <!-- Stretch Every Row -->
+                    <ListBox.Styles>
+
+                        <Style Selector="ListBoxItem">
+
+                            <Setter Property="HorizontalContentAlignment"
+                                    Value="Stretch"/>
+
+                            <Setter Property="HorizontalAlignment"
+                                    Value="Stretch"/>
+
+                            <Setter Property="Padding"
+                                    Value="0"/>
+
+                            <Setter Property="Margin"
+                                    Value="0"/>
+
+                            <Setter Property="MinHeight"
+                                    Value="48"/>
+
+                        </Style>
+
+                    </ListBox.Styles>
+
+                    <!-- Individual Food Record -->
+                    <ListBox.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Border Padding="12,14"
+                                    HorizontalAlignment="Stretch"
+                                    BorderBrush="#E3E5E0"
+                                    BorderThickness="0,0,0,1">
+
+                                <Grid ColumnDefinitions="45,2*,*,120,100"
+                                      ColumnSpacing="10"
+                                      HorizontalAlignment="Stretch">
+
+                                    <!-- Food ID -->
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding ItemId}"
+                                               Foreground="#555555"
+                                               VerticalAlignment="Center"/>
+
+                                    <!-- Food Name -->
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Name}"
+                                               FontWeight="Medium"
+                                               Foreground="#17382E"
+                                               TextWrapping="Wrap"
+                                               VerticalAlignment="Center"/>
+
+                                    <!-- Food Category -->
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Category}"
+                                               Foreground="#555555"
+                                               TextWrapping="Wrap"
+                                               VerticalAlignment="Center"/>
+
+                                    <!-- Formatted Price -->
+                                    <TextBlock Grid.Column="3"
+                                               Text="{Binding Price, StringFormat='Rs. {0:N0}'}"
+                                               FontWeight="SemiBold"
+                                               Foreground="#17382E"
+                                               VerticalAlignment="Center"/>
+
+                                    <!-- Availability Status -->
+                                    <CheckBox Grid.Column="4"
+                                              IsChecked="{Binding IsAvailable, Mode=OneWay}"
+                                              IsHitTestVisible="False"
+                                              Focusable="False"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </ListBox.ItemTemplate>
+
+                </ListBox>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,308 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MarcoPoloRestaurant.Views.ReportsView"
+             x:CompileBindings="False">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+
+        <StackPanel Spacing="18">
+
+            <!-- Date Filters -->
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel Spacing="12">
+
+                    <TextBlock Text="Sales Analysis"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="#17382E"/>
+
+                    <Grid ColumnDefinitions="*,*,Auto,Auto"
+                          ColumnSpacing="12">
+
+                        <StackPanel Spacing="5">
+
+                            <TextBlock Text="Start Date"/>
+
+                            <DatePicker x:Name="StartDateBox"
+                                        HorizontalAlignment="Stretch"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="5">
+
+                            <TextBlock Text="End Date"/>
+
+                            <DatePicker x:Name="EndDateBox"
+                                        HorizontalAlignment="Stretch"/>
+
+                        </StackPanel>
+
+                        <Button Grid.Column="2"
+                                Content="Generate Report"
+                                Background="#17382E"
+                                Foreground="White"
+                                Padding="15,10"
+                                VerticalAlignment="Bottom"
+                                Click="Generate_Click"/>
+
+                        <Button Grid.Column="3"
+                                Content="Export CSV"
+                                Background="#D9B978"
+                                Foreground="#17382E"
+                                Padding="15,10"
+                                VerticalAlignment="Bottom"
+                                Click="Export_Click"/>
+
+                    </Grid>
+
+                    <TextBlock x:Name="MessageText"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- Statistics Cards -->
+            <Grid ColumnDefinitions="*,*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="15"
+                  RowSpacing="15">
+
+                <Border Background="White"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="TOTAL REVENUE"
+                                   Foreground="#777777"/>
+
+                        <TextBlock x:Name="RevenueText"
+                                   Text="Rs. 0"
+                                   FontSize="30"
+                                   FontWeight="Bold"
+                                   Foreground="#17382E"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Column="1"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="TOTAL ORDERS"
+                                   Foreground="#777777"/>
+
+                        <TextBlock x:Name="OrdersText"
+                                   Text="0"
+                                   FontSize="30"
+                                   FontWeight="Bold"
+                                   Foreground="#17382E"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Column="2"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="COMPLETED ORDERS"
+                                   Foreground="#777777"/>
+
+                        <TextBlock x:Name="CompletedText"
+                                   Text="0"
+                                   FontSize="30"
+                                   FontWeight="Bold"
+                                   Foreground="Green"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Row="1"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="CASH SALES"
+                                   Foreground="#777777"/>
+
+                        <TextBlock x:Name="CashText"
+                                   Text="Rs. 0"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="#17382E"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Row="1"
+                        Grid.Column="1"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="CARD SALES"
+                                   Foreground="#777777"/>
+
+                        <TextBlock x:Name="CardText"
+                                   Text="Rs. 0"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="#17382E"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Row="1"
+                        Grid.Column="2"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="AVERAGE ORDER VALUE"
+                                   Foreground="#777777"/>
+
+                        <TextBlock x:Name="AverageText"
+                                   Text="Rs. 0"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="#17382E"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+            <!-- Payment Breakdown -->
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel Spacing="12">
+
+                    <TextBlock Text="Payment Breakdown"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#17382E"/>
+
+                    <TextBlock x:Name="CashPercentText"
+                               Text="Cash: 0%"/>
+
+                    <ProgressBar x:Name="CashBar"
+                                 Minimum="0"
+                                 Maximum="100"
+                                 Height="18"
+                                 Foreground="#17382E"/>
+
+                    <TextBlock x:Name="CardPercentText"
+                               Text="Card: 0%"/>
+
+                    <ProgressBar x:Name="CardBar"
+                                 Minimum="0"
+                                 Maximum="100"
+                                 Height="18"
+                                 Foreground="#D9B978"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- Best Selling Items -->
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock Text="Best-Selling Food Items"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#17382E"/>
+
+                    <Border Background="#17382E"
+                            CornerRadius="5"
+                            Padding="12">
+
+                        <Grid ColumnDefinitions="*,120,150">
+
+                            <TextBlock Text="Food Name"
+                                       Foreground="White"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="Units Sold"
+                                       Foreground="White"/>
+
+                            <TextBlock Grid.Column="2"
+                                       Text="Revenue"
+                                       Foreground="White"/>
+
+                        </Grid>
+
+                    </Border>
+
+                    <ItemsControl x:Name="BestItemsList">
+
+                        <ItemsControl.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Border Padding="12,14"
+                                        BorderBrush="#E3E5E0"
+                                        BorderThickness="0,0,0,1">
+
+                                    <Grid ColumnDefinitions="*,120,150">
+
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontWeight="Medium"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding Quantity}"/>
+
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{Binding Revenue, StringFormat='Rs. {0:N0}'}"
+                                                   FontWeight="Bold"
+                                                   Foreground="#17382E"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</UserControl>

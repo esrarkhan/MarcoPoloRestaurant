@@ -1,0 +1,103 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MarcoPoloRestaurant.MainWindow"
+        Title="Marco Polo Restaurant"
+        Width="950"
+        Height="580"
+        CanResize="False"
+        RequestedThemeVariant="Light"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid ColumnDefinitions="*,*">
+
+        <Border Grid.Column="0"
+                Background="#17382E">
+
+            <StackPanel VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Spacing="20">
+
+                <TextBlock Text="MARCO POLO"
+                           FontSize="40"
+                           FontWeight="Bold"
+                           Foreground="#D9B978"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="R E S T A U R A N T"
+                           FontSize="19"
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+
+                <Border Background="#D9B978"
+                        Height="2"
+                        Width="180"/>
+
+                <TextBlock
+                    Text="Restaurant Management System"
+                    Foreground="#C2D0C7"
+                    FontSize="15"
+                    HorizontalAlignment="Center"/>
+
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1"
+                Background="#F7F5EE">
+
+            <StackPanel Width="320"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Spacing="15">
+
+                <TextBlock Text="Welcome Back"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="#17382E"/>
+
+                <TextBlock Text="Sign in to your account"
+                           Foreground="#777777"
+                           Margin="0,0,0,15"/>
+
+                <TextBlock Text="Username"
+                           Foreground="#17382E"/>
+
+                <TextBox x:Name="UsernameBox"
+                         PlaceholderText="Enter username"
+                         Background="White"
+                         Foreground="#17382E"
+                         Height="45"/>
+
+                <TextBlock Text="Password"
+                           Foreground="#17382E"/>
+
+                <TextBox x:Name="PasswordBox"
+                         PlaceholderText="Enter password"
+                         PasswordChar="*"
+                         Background="White"
+                         Foreground="#17382E"
+                         Height="45"/>
+
+                <Button Content="SIGN IN"
+                        Background="#17382E"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Height="48"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Click="Login_Click"/>
+
+                <TextBlock x:Name="MessageText"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Authorized staff only"
+                           Foreground="#888888"
+                           FontSize="12"
+                           HorizontalAlignment="Center"/>
+
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>

@@ -1,0 +1,278 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MarcoPoloRestaurant.Views.DashboardWindow"
+        Title="Marco Polo Restaurant - Dashboard"
+        Width="1150"
+        Height="720"
+        MinWidth="950"
+        MinHeight="600"
+        RequestedThemeVariant="Light"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Styles>
+
+        <Style Selector="Button.nav">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+
+        <Style Selector="Border.stat">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="22"/>
+            <Setter Property="BorderBrush" Value="#E3E5E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="245,*">
+
+        <!-- Navigation Sidebar -->
+        <Border Grid.Column="0"
+                Background="#083B30">
+
+            <DockPanel Margin="15">
+
+                <StackPanel DockPanel.Dock="Top"
+                            Spacing="8">
+
+                    <TextBlock Text="MARCO POLO"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               Foreground="#D9B978"
+                               HorizontalAlignment="Center"
+                               Margin="0,25,0,0"/>
+
+                    <TextBlock Text="R E S T A U R A N T"
+                               Foreground="White"
+                               FontSize="12"
+                               HorizontalAlignment="Center"/>
+
+                    <Border Height="1"
+                            Background="#537166"
+                            Margin="0,20"/>
+
+                    <Button Classes="nav"
+                            Content="Dashboard"
+                            Click="Dashboard_Click"/>
+
+                    <Button Classes="nav"
+                            Content="Manage Menu"
+                            Click="Menu_Click"/>
+
+                    <Button Classes="nav"
+                            Content="New Order"
+                            Click="Order_Click"/>
+
+                    <Button Classes="nav"
+                            Content="Billing"
+                            Click="Billing_Click"/>
+
+                    <Button Classes="nav"
+                            Content="Order History"
+                            Click="History_Click"/>
+
+                    <Button Classes="nav"
+                            Content="Sales Reports"
+                            Click="Reports_Click"/>
+
+                </StackPanel>
+
+                <Button DockPanel.Dock="Bottom"
+                        Classes="nav"
+                        Content="Logout"
+                        Foreground="#D9B978"
+                        Click="Logout_Click"/>
+
+                <Border/>
+
+            </DockPanel>
+
+        </Border>
+
+        <!-- Main Content Area -->
+        <Border Grid.Column="1"
+                Background="#F7F5EE"
+                Padding="30">
+
+            <Grid RowDefinitions="Auto,*">
+
+                <!-- Header -->
+                <Grid ColumnDefinitions="*,Auto"
+                      Margin="0,0,0,25">
+
+                    <StackPanel Spacing="8">
+
+                        <TextBlock x:Name="PageTitle"
+                                   Text="Dashboard"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#17382E"/>
+
+                        <TextBlock x:Name="WelcomeText"
+                                   Text="Welcome back"
+                                   Foreground="#777777"
+                                   FontSize="15"/>
+
+                    </StackPanel>
+
+                    <Border Grid.Column="1"
+                            Background="#17382E"
+                            CornerRadius="8"
+                            Padding="18,12"
+                            VerticalAlignment="Center">
+
+                        <TextBlock x:Name="RoleText"
+                                   Text="Administrator"
+                                   Foreground="White"/>
+
+                    </Border>
+
+                </Grid>
+
+                <!-- Dynamic Content -->
+                <ContentControl x:Name="MainContent"
+                                Grid.Row="1"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch">
+
+                    <ScrollViewer>
+
+                        <StackPanel Spacing="20">
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto">
+
+                                <Border Classes="stat"
+                                        Margin="0,0,10,10">
+
+                                    <StackPanel Spacing="15">
+
+                                        <TextBlock Text="TODAY'S SALES"
+                                                   Foreground="#777777"/>
+
+                                        <TextBlock x:Name="SalesText"
+                                                   Text="Rs. 0"
+                                                   FontSize="32"
+                                                   FontWeight="Bold"
+                                                   Foreground="#17382E"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                                <Border Grid.Column="1"
+                                        Classes="stat"
+                                        Margin="10,0,0,10">
+
+                                    <StackPanel Spacing="15">
+
+                                        <TextBlock Text="TOTAL ORDERS"
+                                                   Foreground="#777777"/>
+
+                                        <TextBlock x:Name="OrdersText"
+                                                   Text="0"
+                                                   FontSize="32"
+                                                   FontWeight="Bold"
+                                                   Foreground="#17382E"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                                <Border Grid.Row="1"
+                                        Classes="stat"
+                                        Margin="0,10,10,0">
+
+                                    <StackPanel Spacing="15">
+
+                                        <TextBlock Text="MENU ITEMS"
+                                                   Foreground="#777777"/>
+
+                                        <TextBlock x:Name="MenuText"
+                                                   Text="0"
+                                                   FontSize="32"
+                                                   FontWeight="Bold"
+                                                   Foreground="#17382E"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                                <Border Grid.Row="1"
+                                        Grid.Column="1"
+                                        Classes="stat"
+                                        Margin="10,10,0,0">
+
+                                    <StackPanel Spacing="15">
+
+                                        <TextBlock Text="PENDING ORDERS"
+                                                   Foreground="#777777"/>
+
+                                        <TextBlock x:Name="PendingText"
+                                                   Text="0"
+                                                   FontSize="32"
+                                                   FontWeight="Bold"
+                                                   Foreground="#B68A35"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </Grid>
+
+                            <Border Classes="stat">
+
+                                <StackPanel Spacing="20">
+
+                                    <TextBlock Text="Restaurant Overview"
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="#17382E"/>
+
+                                    <TextBlock Text="Manage your restaurant operations from one place."
+                                               Foreground="#777777"
+                                               TextWrapping="Wrap"/>
+
+                                    <Button Content="Create New Order"
+                                            Background="#17382E"
+                                            Foreground="White"
+                                            Padding="20,12"
+                                            Click="Order_Click"/>
+
+                                    <Button Content="Manage Food Menu"
+                                            Background="#D9B978"
+                                            Foreground="#17382E"
+                                            Padding="20,12"
+                                            Click="Menu_Click"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+                            <TextBlock
+                                Text="Marco Polo Restaurant Management System"
+                                Foreground="#888888"
+                                HorizontalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </ContentControl>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</Window>

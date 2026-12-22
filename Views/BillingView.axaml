@@ -1,0 +1,255 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MarcoPoloRestaurant.Views.BillingView"
+             x:CompileBindings="False">
+
+    <Grid ColumnDefinitions="*,*"
+          ColumnSpacing="18">
+
+        <!-- Pending Orders -->
+        <Border Background="White"
+                CornerRadius="12"
+                Padding="20">
+
+            <Grid RowDefinitions="Auto,Auto,*,Auto"
+                  RowSpacing="15">
+
+                <TextBlock Text="Pending Orders"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#17382E"/>
+
+                <TextBlock Grid.Row="1"
+                           Text="Select an order to process payment."
+                           Foreground="#777777"
+                           TextWrapping="Wrap"/>
+
+                <ListBox Grid.Row="2"
+                         x:Name="PendingList"
+                         Background="#F7F7F4"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="Order_SelectionChanged">
+
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment"
+                                    Value="Stretch"/>
+                            <Setter Property="Padding"
+                                    Value="0"/>
+                        </Style>
+                    </ListBox.Styles>
+
+                    <ListBox.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Border Padding="15"
+                                    BorderBrush="#E3E5E0"
+                                    BorderThickness="0,0,0,1">
+
+                                <Grid ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="10">
+
+                                    <StackPanel Spacing="6">
+
+                                        <TextBlock Text="{Binding OrderId, StringFormat='Order #{0}'}"
+                                                   FontWeight="Bold"
+                                                   FontSize="17"
+                                                   Foreground="#17382E"/>
+
+                                        <TextBlock Text="{Binding CustomerName}"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="{Binding TableNumber, StringFormat='Table {0}'}"
+                                                   Foreground="#777777"/>
+
+                                        <TextBlock Text="{Binding OrderDate}"
+                                                   FontSize="12"
+                                                   Foreground="#777777"/>
+
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Amount, StringFormat='Rs. {0:N0}'}"
+                                               FontWeight="Bold"
+                                               Foreground="#17382E"
+                                               VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </ListBox.ItemTemplate>
+
+                </ListBox>
+
+                <Button Grid.Row="3"
+                        Content="Refresh Orders"
+                        Background="#17382E"
+                        Foreground="White"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Padding="12"
+                        Click="Refresh_Click"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Payment Section -->
+        <Border Grid.Column="1"
+                Background="White"
+                CornerRadius="12"
+                Padding="20">
+
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock Text="Payment Details"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="#17382E"/>
+
+                    <TextBlock x:Name="OrderInfoText"
+                               Text="No order selected"
+                               Foreground="#777777"
+                               TextWrapping="Wrap"/>
+
+                    <!-- Order Items -->
+                    <Border Background="#F5F5F1"
+                            CornerRadius="8"
+                            Padding="10">
+
+                        <ListBox x:Name="OrderItemsList"
+                                 Background="Transparent"
+                                 MaxHeight="200"
+                                 IsHitTestVisible="False">
+
+                            <ListBox.Styles>
+                                <Style Selector="ListBoxItem">
+                                    <Setter Property="HorizontalContentAlignment"
+                                            Value="Stretch"/>
+                                </Style>
+                            </ListBox.Styles>
+
+                            <ListBox.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <Grid ColumnDefinitions="*,45,110"
+                                          ColumnSpacing="10"
+                                          Margin="0,6">
+
+                                        <TextBlock Text="{Binding Name}"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding Quantity}"/>
+
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{Binding SubTotal, StringFormat='Rs. {0:N0}'}"
+                                                   FontWeight="SemiBold"/>
+
+                                    </Grid>
+
+                                </DataTemplate>
+
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+
+                    </Border>
+
+                    <!-- Total Bill -->
+                    <Border Background="#F1F4ED"
+                            CornerRadius="8"
+                            Padding="18">
+
+                        <StackPanel Spacing="5">
+
+                            <TextBlock Text="TOTAL BILL"
+                                       Foreground="#777777"/>
+
+                            <TextBlock x:Name="BillTotalText"
+                                       Text="Rs. 0"
+                                       FontSize="36"
+                                       FontWeight="Bold"
+                                       Foreground="#17382E"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <TextBlock Text="Payment Method"
+                               FontWeight="Medium"/>
+
+                    <ComboBox x:Name="PaymentBox"
+                              HorizontalAlignment="Stretch"
+                              SelectedIndex="0"
+                              SelectionChanged="Payment_Changed">
+
+                        <ComboBoxItem Content="Cash"/>
+                        <ComboBoxItem Content="Card"/>
+
+                    </ComboBox>
+
+                    <TextBlock Text="Received Amount (PKR)"
+                               FontWeight="Medium"/>
+
+                    <TextBox x:Name="ReceivedBox"
+                             PlaceholderText="Enter received amount"
+                             TextChanged="Received_Changed"/>
+
+                    <!-- Change Amount -->
+                    <Border Background="#F5F3EB"
+                            CornerRadius="8"
+                            Padding="15">
+
+                        <StackPanel Spacing="5">
+
+                            <TextBlock Text="CHANGE / BALANCE"
+                                       Foreground="#777777"/>
+
+                            <TextBlock x:Name="ChangeText"
+                                       Text="Rs. 0"
+                                       FontSize="26"
+                                       FontWeight="Bold"
+                                       Foreground="#17382E"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <Button Content="CONFIRM PAYMENT"
+                            Background="#17382E"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Padding="15"
+                            Click="Pay_Click"/>
+
+                    <Button Content="OPEN LAST RECEIPT"
+                            Background="#D9B978"
+                            Foreground="#17382E"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Padding="12"
+                            Click="Receipt_Click"/>
+
+                    <TextBlock x:Name="MessageText"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+            </ScrollViewer>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>
